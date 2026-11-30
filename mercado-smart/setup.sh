@@ -1,5 +1,5 @@
 #!/bin/bash
-echo "🚀 Instaurando o Frontend do MercadoSmart com Integração Java (Login)..."
+echo "🚀 Atualizando o Frontend com Limpar Histórico e Novo Layout..."
 mkdir -p src
 
 cat << 'EOF' > index.html
@@ -40,17 +40,22 @@ cat << 'EOF' > index.html
     </div>
   </div>
 
-  <!-- APLICAÇÃO PRINCIPAL (Oculta até logar) -->
+  <!-- APLICAÇÃO PRINCIPAL -->
   <div id="main-app" class="app-container" style="display: none;">
     <header>
-      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-        <div>
+      <!-- Novo layout centralizado -->
+      <div class="header-top">
+        <div class="header-title">
           <h1>🛒 MercadoSmart</h1>
           <p>Monitoramento Inteligente de Preços</p>
         </div>
-        <button id="btn-logout" class="btn-secondary" style="background: var(--danger); color: white;">Sair</button>
+        <div class="header-actions">
+          <button id="btn-clear-history" class="btn-secondary" style="background: var(--warning); color: #000;">🗑️ Limpar Histórico</button>
+          <button id="btn-logout" class="btn-secondary" style="background: var(--danger); color: white;">Sair</button>
+        </div>
       </div>
-      <div class="header-buttons" style="margin-top: 15px;">
+      
+      <div class="header-buttons">
         <button id="btn-abrir-catalogo" class="btn-primary">🖼️ Catálogo Interno</button>
         <button id="btn-abrir-distribuidoras" class="btn-secondary">🏢 Produtos por Distribuidora</button>
       </div>
@@ -95,7 +100,7 @@ cat << 'EOF' > index.html
     </section>
   </div>
 
-  <!-- MODAIS (Catálogo, Distribuidora, Confirmação de PDF) -->
+  <!-- MODAIS -->
   <div id="catalogo-modal" class="modal">
     <div class="modal-content panel">
       <span class="close-modal" id="btn-fechar-catalogo">&times;</span>
@@ -141,7 +146,29 @@ cat << 'EOF' > src/style.css
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: system-ui, sans-serif; background-color: var(--bg-body); color: var(--text-main); line-height: 1.5; min-height: 100vh; }
 
-/* Tela de Login */
+/* Layout do Cabeçalho Atualizado */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.header-title { text-align: left; }
+.header-title h1 { font-size: 2.2rem; color: var(--primary); text-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
+.header-title p { color: var(--text-muted); font-size: 1rem; }
+
+.header-actions { display: flex; gap: 10px; }
+
+/* Responsividade do Header */
+@media (max-width: 768px) {
+  .header-top { flex-direction: column; text-align: center; }
+  .header-title { text-align: center; }
+  .header-actions { width: 100%; justify-content: center; }
+}
+
+/* Restante do CSS mantido */
 .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 1rem; }
 .auth-panel { width: 100%; max-width: 400px; text-align: center; }
 .auth-tabs { display: flex; margin: 1.5rem 0; border-bottom: 1px solid var(--border-white); }
@@ -149,12 +176,8 @@ body { font-family: system-ui, sans-serif; background-color: var(--bg-body); col
 .auth-tabs button.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
 .auth-form { display: flex; flex-direction: column; gap: 1rem; }
 
-/* App Principal */
 .app-container { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; display: flex; flex-direction: column; }
-header { margin-bottom: 2rem; text-align: center; }
-header h1 { font-size: 2.5rem; color: var(--primary); text-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
-header p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1rem; }
-.header-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.header-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;}
 
 .panel { background: var(--bg-panel); padding: 1.5rem; border-radius: 16px; border: 2px solid var(--border-white); box-shadow: 0 8px 16px rgba(0,0,0,0.3); margin-bottom: 1.5rem; }
 .panel h2 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--primary); border-bottom: 1px solid var(--bg-input); padding-bottom: 0.5rem; }
@@ -164,8 +187,6 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 24
 .btn-primary, .btn-secondary { border: none; padding: 0.8rem 1.5rem; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.2s; }
 .btn-primary { background: var(--primary); color: #0a1128; } .btn-primary:hover { background: #7dd3fc; transform: translateY(-2px); }
 .btn-secondary { background: var(--secondary); color: #0a1128; } .btn-secondary:hover { background: #fcd34d; transform: translateY(-2px); }
-
-/* Restante do CSS (Mantido igual) */
 .upload-box { display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed var(--primary); background: var(--bg-input); border-radius: 12px; padding: 2rem; margin-top: 1rem; cursor: pointer; transition: 0.2s; }
 .upload-box:hover { background: #253c6b; border-color: var(--border-white); }
 .results-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
@@ -204,145 +225,9 @@ input:focus { border-color: var(--primary); box-shadow: 0 0 8px rgba(56, 189, 24
 .produto-card-dist img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
 #confirm-dist-modal input { width: 100%; min-width: 100%; box-sizing: border-box; }
 @media (max-width: 768px) {
-  header h1 { font-size: 2rem; }
-  .inline-form, .header-buttons { flex-direction: column; }
+  .inline-form { flex-direction: column; }
   input, .btn-primary, .btn-secondary { width: 100%; }
   .results-section { grid-template-columns: 1fr; }
-}
-EOF
-
-cat << 'EOF' > src/state.js
-export const state = {
-  products: JSON.parse(localStorage.getItem('ms_products')) || [],
-  suppliers: JSON.parse(localStorage.getItem('ms_suppliers')) || [],
-  imports: JSON.parse(localStorage.getItem('ms_imports')) || [],
-  quotes: JSON.parse(localStorage.getItem('ms_quotes')) || []
-};
-
-export function saveState() {
-  localStorage.setItem('ms_products', JSON.stringify(state.products));
-  localStorage.setItem('ms_suppliers', JSON.stringify(state.suppliers));
-  localStorage.setItem('ms_imports', JSON.stringify(state.imports));
-  localStorage.setItem('ms_quotes', JSON.stringify(state.quotes));
-}
-
-export function registrarImportacao(fileName, fileHash) {
-  const jaExiste = state.imports.find(i => i.hash === fileHash);
-  if (jaExiste) return { error: "Este arquivo já foi importado anteriormente." };
-  const newImport = { id: Date.now().toString(), fileName, hash: fileHash, date: new Date().toISOString() };
-  state.imports.unshift(newImport);
-  saveState();
-  return newImport;
-}
-
-export function registrarDistribuidora(name) {
-  if (!name || name === 'Distribuidora Desconhecida') return;
-  const exists = state.suppliers.find(s => s.name.toLowerCase() === name.toLowerCase());
-  if (!exists) {
-    state.suppliers.push({ id: Date.now().toString(), name: name });
-    saveState();
-  }
-}
-
-export function registrarProdutoAuto(nomeProduto) {
-  const nomeLimpo = nomeProduto.trim();
-  if (!nomeLimpo || nomeLimpo.length < 2) return null;
-  const exists = state.products.find(p => p.name.toLowerCase() === nomeLimpo.toLowerCase() || p.name.toLowerCase().includes(nomeLimpo.toLowerCase()) || nomeLimpo.toLowerCase().includes(p.name.toLowerCase()));
-  if (!exists) {
-    const newProd = { id: Date.now().toString() + Math.random().toString(36).substr(2, 5), name: nomeLimpo, category: 'Detectado no PDF', salePrice: 0, imageUrl: '' };
-    state.products.push(newProd);
-    saveState();
-    return newProd;
-  }
-  return exists;
-}
-EOF
-
-cat << 'EOF' > src/pdf-parser.js
-import * as pdfjsLib from 'pdfjs-dist';
-pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/" + pdfjsLib.version + "/pdf.worker.min.mjs";
-
-export async function extrairDadosPdf(file) {
-  const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-  
-  let items = [];
-  let distributorName = await detectarDistribuidoraGlobal(pdf);
-
-  for (let i = 1; i <= pdf.numPages; i++) {
-    const page = await pdf.getPage(i);
-    const textContent = await page.getTextContent();
-    const words = textContent.items.map(item => ({ str: item.str, x: item.transform[4], y: item.transform[5] })).filter(w => w.str.trim() !== '');
-    const lines = groupByLine(words);
-    
-    for (const line of lines) {
-      const row = extractRowData(line);
-      if (row) { row.distributor = distributorName; items.push(row); }
-    }
-  }
-  return { items, distributorName };
-}
-
-async function detectarDistribuidoraGlobal(pdf) {
-  const frequencia = {};
-  for (let i = 1; i <= Math.min(pdf.numPages, 5); i++) {
-    const page = await pdf.getPage(i);
-    const textContent = await page.getTextContent();
-    const words = textContent.items.map(item => ({ str: item.str, x: item.transform[4], y: item.transform[5] })).filter(w => w.str.trim() !== '');
-    const lines = groupByLine(words);
-    for (const line of lines) {
-      const text = line.words.map(w => w.str).join(' ').trim();
-      if (text.length < 5 || text.length > 50) continue;
-      if ((text.match(/\d/g) || []).length > 4) continue; 
-      const lower = text.toLowerCase();
-      if (lower.match(/(preço|produto|código|unidade|quantidade|total|descrição|valor|vlr)/)) continue;
-      frequencia[text] = (frequencia[text] || 0) + 1;
-    }
-  }
-  let melhorTexto = "Distribuidora Desconhecida"; let maxAparicoes = 0;
-  for (const texto in frequencia) { if (frequencia[texto] > maxAparicoes) { maxAparicoes = frequencia[texto]; melhorTexto = texto; } }
-  return melhorTexto;
-}
-
-function groupByLine(words, tolerance = 5) {
-  const sorted = [...words].sort((a, b) => b.y - a.y || a.x - b.x);
-  const lines = []; let currentLine = null;
-  for (const word of sorted) {
-    if (!currentLine || Math.abs(word.y - currentLine.y) > tolerance) { currentLine = { y: word.y, words: [] }; lines.push(currentLine); }
-    currentLine.words.push(word);
-  }
-  return lines;
-}
-
-function extractRowData(line) {
-  const text = line.words.map(w => w.str).join(' ').trim();
-  const match = text.match(/^(\d+)\s+([A-Za-zÀ-ÿ0-9\s]{2,}?)\s+(KG|UN|CX|L|PC|FD|G|ML)?\s*(\d+[.,]?\d*)$/i);
-  if (match) {
-    return { refInterna: match[1], rawName: match[2].trim(), unidade: match[3] ? match[3].toUpperCase() : 'UN', precoKG: parseFloat(match[4].replace(',', '.')) };
-  }
-  const fallback = text.match(/^(\d+)\s+(.+?)\s+([\d,.]+)$/);
-  if (fallback) return { refInterna: fallback[1], rawName: fallback[2].trim(), unidade: 'UN', precoKG: parseFloat(fallback[3].replace(',', '.')) };
-  return null;
-}
-EOF
-
-cat << 'EOF' > src/analyzer.js
-export function analisarCotas(novasQuotes, quotesAntigas) {
-  const resultados = [];
-  novasQuotes.forEach(nova => {
-    const historicoItem = quotesAntigas.filter(q => q.refInterna === nova.refInterna);
-    if (historicoItem.length === 0) { resultados.push({ ...nova, classificacao: 'NOVO', variacao: 0, precoAnterior: null }); return; }
-    const ultimoPreco = historicoItem[historicoItem.length - 1].precoKG;
-    const precoAtual = nova.precoKG;
-    if (!precoAtual || precoAtual === 0) { resultados.push({ ...nova, classificacao: 'PENDENTE', variacao: 0, precoAnterior: ultimoPreco }); return; }
-    let variacao = 0; let classificacao = 'SEM ALTERAÇÃO';
-    if (ultimoPreco > 0) {
-      variacao = ((precoAtual - ultimoPreco) / ultimoPreco) * 100;
-      if (variacao > 0.01) classificacao = 'AUMENTOU'; else if (variacao < -0.01) classificacao = 'DIMINUIU';
-    }
-    resultados.push({ ...nova, classificacao, variacao: variacao.toFixed(2), precoAnterior: ultimoPreco });
-  });
-  return resultados;
 }
 EOF
 
@@ -352,9 +237,7 @@ import { extrairDadosPdf } from './pdf-parser.js';
 import { state, saveState, registrarImportacao, registrarDistribuidora, registrarProdutoAuto } from './state.js';
 import { analisarCotas } from './analyzer.js';
 
-// ==========================================
-// LÓGICA DE AUTENTICAÇÃO (JAVA BACKEND)
-// ==========================================
+// Lógica de Autenticação
 const authScreen = document.getElementById('auth-screen');
 const mainApp = document.getElementById('main-app');
 const loginForm = document.getElementById('login-form');
@@ -363,8 +246,8 @@ const authStatus = document.getElementById('auth-status');
 const tabLogin = document.getElementById('tab-login');
 const tabRegister = document.getElementById('tab-register');
 const btnLogout = document.getElementById('btn-logout');
+const btnClearHistory = document.getElementById('btn-clear-history'); // NOVO BOTÃO
 
-// Verifica se já está logado ao abrir a página
 if (localStorage.getItem('jwt_token')) {
   authScreen.style.display = 'none';
   mainApp.style.display = 'flex';
@@ -373,49 +256,38 @@ if (localStorage.getItem('jwt_token')) {
   mainApp.style.display = 'none';
 }
 
-// Alternar abas
 tabLogin.addEventListener('click', () => {
   tabLogin.classList.add('active'); tabRegister.classList.remove('active');
   loginForm.style.display = 'flex'; registerForm.style.display = 'none';
   authStatus.innerHTML = '';
 });
-
 tabRegister.addEventListener('click', () => {
   tabRegister.classList.add('active'); tabLogin.classList.remove('active');
   registerForm.style.display = 'flex'; loginForm.style.display = 'none';
   authStatus.innerHTML = '';
 });
 
-// LOGIN -> Bate no Java
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  authStatus.innerHTML = '<span style="color: var(--primary);">Autenticando no servidor Java...</span>';
-  
+  authStatus.innerHTML = '<span style="color: var(--primary);">Autenticando...</span>';
   try {
     const res = await fetch('http://localhost:8080/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
-        email: document.getElementById('login-email').value,
-        senha: document.getElementById('login-senha').value
-      })
+      body: JSON.stringify({ email: document.getElementById('login-email').value, senha: document.getElementById('login-senha').value })
     });
-
     if (!res.ok) throw new Error('Credenciais inválidas');
-    
     const data = await res.json();
     localStorage.setItem('jwt_token', data.token);
-    window.location.reload(); // Recarrega para entrar no app
+    window.location.reload();
   } catch (err) {
     authStatus.innerHTML = '<span style="color: var(--danger);">❌ ' + err.message + '</span>';
   }
 });
 
-// REGISTRO -> Bate no Java
 registerForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  authStatus.innerHTML = '<span style="color: var(--primary);">Cadastrando no servidor Java...</span>';
-  
+  authStatus.innerHTML = '<span style="color: var(--primary);">Cadastrando...</span>';
   try {
     const res = await fetch('http://localhost:8080/api/auth/register', {
       method: 'POST',
@@ -426,30 +298,39 @@ registerForm.addEventListener('submit', async (e) => {
         senha: document.getElementById('reg-senha').value
       })
     });
-
     if (!res.ok) throw new Error('E-mail já cadastrado ou dados inválidos');
-    
     authStatus.innerHTML = '<span style="color: var(--success);">✅ Cadastrado! Fazendo login...</span>';
-    // Faz login automático após cadastrar
     document.getElementById('login-email').value = document.getElementById('reg-email').value;
     document.getElementById('login-senha').value = document.getElementById('reg-senha').value;
     loginForm.dispatchEvent(new Event('submit'));
-    
   } catch (err) {
     authStatus.innerHTML = '<span style="color: var(--danger);">❌ ' + err.message + '</span>';
   }
 });
 
-// Logout
 btnLogout.addEventListener('click', () => {
   localStorage.removeItem('jwt_token');
   window.location.reload();
 });
 
+// NOVA FUNÇÃO: Limpar Histórico
+btnClearHistory.addEventListener('click', () => {
+  if(confirm("Tem certeza que deseja apagar todo o histórico de PDFs lidos? Seus produtos manuais e cadastro continuarão salvos.")) {
+    // Limpa apenas o histórico de leituras
+    state.quotes = [];
+    state.imports = [];
+    localStorage.setItem('ms_quotes', JSON.stringify([]));
+    localStorage.setItem('ms_imports', JSON.stringify([]));
+    
+    // Atualiza a tela
+    renderHistory();
+    renderAnalysis([]);
+    document.getElementById('upload-status').innerHTML = "<p style='color: var(--warning); text-align: center;'>🗑️ Histórico limpo! Você já pode subir os PDFs novamente.</p>";
+  }
+});
 
-// ==========================================
-// LÓGICA DO MERCADOSMART (PDF E CATÁLOGO)
-// ==========================================
+
+// Lógica do MercadoSmart
 const fileInput = document.getElementById('pdf-upload');
 const quotesList = document.getElementById('quotes-list');
 const analysisList = document.getElementById('analysis-list');
@@ -502,7 +383,7 @@ fileInput.addEventListener('change', async (e) => {
 
     const jaImportado = state.imports.find(i => i.hash === hashArquivoPendente);
     if (jaImportado) {
-      uploadStatus.innerHTML = "<p style='color: var(--danger); font-weight: bold; text-align: center;'>⚠️ Este arquivo já foi importado anteriormente.</p>";
+      uploadStatus.innerHTML = "<p style='color: var(--danger); font-weight: bold; text-align: center;'>⚠️ Este arquivo já foi importado. Use o botão Limpar Histórico para subir de novo.</p>";
       return;
     }
 
@@ -530,7 +411,7 @@ btnConfirmDist.addEventListener('click', async () => {
   
   if (!dadosPdfPendentes) return;
 
-  uploadStatus.innerHTML = "<p style='color: var(--primary); text-align: center;'>⏳ Processando e vinculando dados...</p>";
+  uploadStatus.innerHTML = "<p style='color: var(--primary); text-align: center;'>⏳ Processando...</p>";
 
   try {
     const imp = registrarImportacao(nomeArquivoPendente, hashArquivoPendente);
@@ -569,7 +450,7 @@ btnConfirmDist.addEventListener('click', async () => {
 btnCancelDist.addEventListener('click', () => {
   confirmDistModal.classList.remove('show');
   dadosPdfPendentes = null;
-  uploadStatus.innerHTML = "<p style='color: var(--danger); text-align: center;'>❌ Importação cancelada pelo usuário.</p>";
+  uploadStatus.innerHTML = "<p style='color: var(--danger); text-align: center;'>❌ Importação cancelada.</p>";
   fileInput.value = ""; 
 });
 
@@ -580,7 +461,7 @@ function getImagemProduto(produtoId) {
 }
 
 function renderHistory() {
-  if (state.quotes.length === 0) return;
+  if (state.quotes.length === 0) { quotesList.innerHTML = '<p class="empty-msg">Nenhum item importado.</p>'; return; }
   quotesList.innerHTML = state.quotes.map(q => {
     const imgUrl = getImagemProduto(q.produtoInternoId);
     const imgHtml = imgUrl ? "<img src='" + imgUrl + "' class='item-img'>" : "<div class='item-img-placeholder'>📦</div>";
@@ -589,7 +470,7 @@ function renderHistory() {
 }
 
 function renderAnalysis(analisados) {
-  if (!analisados || analisados.length === 0) return;
+  if (!analisados || analisados.length === 0) { analysisList.innerHTML = '<p class="empty-msg">Aguardando importação...</p>'; return; }
   analysisList.innerHTML = analisados.map(item => {
     let cor = 'var(--text-muted)'; let sinal = '';
     if (item.classificacao === 'AUMENTOU') { cor = 'var(--danger)'; sinal = '↑'; }
@@ -603,10 +484,7 @@ function renderAnalysis(analisados) {
 }
 
 function renderCatalogManager() {
-  if (state.products.length === 0) {
-    catalogManagerList.innerHTML = '<p class="empty-msg">Nenhum produto no catálogo ainda.</p>';
-    return;
-  }
+  if (state.products.length === 0) { catalogManagerList.innerHTML = '<p class="empty-msg">Nenhum produto no catálogo.</p>'; return; }
   catalogManagerList.innerHTML = state.products.map(prod => {
     const imgHtml = prod.imageUrl ? "<img src='" + prod.imageUrl + "'>" : "<div style='font-size: 2rem; margin-bottom: 5px;'>📦</div>";
     return "<button class='product-btn' onclick=\"adicionarImagem('" + prod.id + "')\">" + imgHtml + "<span>" + prod.name + "</span><small style='color: var(--text-muted); font-weight: normal;'>Add imagem</small></button>";
@@ -666,4 +544,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 EOF
 
-echo "✅ Frontend V3 (Com Login Java Integrado) instaurado com sucesso!"
+echo "✅ Frontend atualizado com sucesso!"

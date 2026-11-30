@@ -35,17 +35,22 @@
     </div>
   </div>
 
-  <!-- APLICAÇÃO PRINCIPAL (Oculta até logar) -->
+  <!-- APLICAÇÃO PRINCIPAL -->
   <div id="main-app" class="app-container" style="display: none;">
     <header>
-      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-        <div>
+      <!-- Novo layout centralizado -->
+      <div class="header-top">
+        <div class="header-title">
           <h1>🛒 MercadoSmart</h1>
           <p>Monitoramento Inteligente de Preços</p>
         </div>
-        <button id="btn-logout" class="btn-secondary" style="background: var(--danger); color: white;">Sair</button>
+        <div class="header-actions">
+          <button id="btn-clear-history" class="btn-secondary" style="background: var(--warning); color: #000;">🗑️ Limpar Histórico</button>
+          <button id="btn-logout" class="btn-secondary" style="background: var(--danger); color: white;">Sair</button>
+        </div>
       </div>
-      <div class="header-buttons" style="margin-top: 15px;">
+      
+      <div class="header-buttons">
         <button id="btn-abrir-catalogo" class="btn-primary">🖼️ Catálogo Interno</button>
         <button id="btn-abrir-distribuidoras" class="btn-secondary">🏢 Produtos por Distribuidora</button>
       </div>
@@ -90,7 +95,7 @@
     </section>
   </div>
 
-  <!-- MODAIS (Catálogo, Distribuidora, Confirmação de PDF) -->
+  <!-- MODAIS -->
   <div id="catalogo-modal" class="modal">
     <div class="modal-content panel">
       <span class="close-modal" id="btn-fechar-catalogo">&times;</span>

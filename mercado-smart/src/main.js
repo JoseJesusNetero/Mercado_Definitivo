@@ -3,9 +3,7 @@ import { extrairDadosPdf } from './pdf-parser.js';
 import { state, saveState, registrarImportacao, registrarDistribuidora, registrarProdutoAuto } from './state.js';
 import { analisarCotas } from './analyzer.js';
 
-// ==========================================
-// LÓGICA DE AUTENTICAÇÃO (JAVA BACKEND)
-// ==========================================
+// Lógica de Autenticação
 const authScreen = document.getElementById('auth-screen');
 const mainApp = document.getElementById('main-app');
 const loginForm = document.getElementById('login-form');
@@ -14,8 +12,8 @@ const authStatus = document.getElementById('auth-status');
 const tabLogin = document.getElementById('tab-login');
 const tabRegister = document.getElementById('tab-register');
 const btnLogout = document.getElementById('btn-logout');
+const btnClearHistory = document.getElementById('btn-clear-history'); // NOVO BOTÃO
 
-// Verifica se já está logado ao abrir a página
 if (localStorage.getItem('jwt_token')) {
   authScreen.style.display = 'none';
   mainApp.style.display = 'flex';
@@ -24,49 +22,38 @@ if (localStorage.getItem('jwt_token')) {
   mainApp.style.display = 'none';
 }
 
-// Alternar abas
 tabLogin.addEventListener('click', () => {
   tabLogin.classList.add('active'); tabRegister.classList.remove('active');
   loginForm.style.display = 'flex'; registerForm.style.display = 'none';
   authStatus.innerHTML = '';
 });
-
 tabRegister.addEventListener('click', () => {
   tabRegister.classList.add('active'); tabLogin.classList.remove('active');
   registerForm.style.display = 'flex'; loginForm.style.display = 'none';
   authStatus.innerHTML = '';
 });
 
-// LOGIN -> Bate no Java
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  authStatus.innerHTML = '<span style="color: var(--primary);">Autenticando no servidor Java...</span>';
-  
+  authStatus.innerHTML = '<span style="color: var(--primary);">Autenticando...</span>';
   try {
     const res = await fetch('http://localhost:8080/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
-        email: document.getElementById('login-email').value,
-        senha: document.getElementById('login-senha').value
-      })
+      body: JSON.stringify({ email: document.getElementById('login-email').value, senha: document.getElementById('login-senha').value })
     });
-
     if (!res.ok) throw new Error('Credenciais inválidas');
-    
     const data = await res.json();
     localStorage.setItem('jwt_token', data.token);
-    window.location.reload(); // Recarrega para entrar no app
+    window.location.reload();
   } catch (err) {
     authStatus.innerHTML = '<span style="color: var(--danger);">❌ ' + err.message + '</span>';
   }
 });
 
-// REGISTRO -> Bate no Java
 registerForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  authStatus.innerHTML = '<span style="color: var(--primary);">Cadastrando no servidor Java...</span>';
-  
+  authStatus.innerHTML = '<span style="color: var(--primary);">Cadastrando...</span>';
   try {
     const res = await fetch('http://localhost:8080/api/auth/register', {
       method: 'POST',
@@ -77,30 +64,39 @@ registerForm.addEventListener('submit', async (e) => {
         senha: document.getElementById('reg-senha').value
       })
     });
-
     if (!res.ok) throw new Error('E-mail já cadastrado ou dados inválidos');
-    
     authStatus.innerHTML = '<span style="color: var(--success);">✅ Cadastrado! Fazendo login...</span>';
-    // Faz login automático após cadastrar
     document.getElementById('login-email').value = document.getElementById('reg-email').value;
     document.getElementById('login-senha').value = document.getElementById('reg-senha').value;
     loginForm.dispatchEvent(new Event('submit'));
-    
   } catch (err) {
     authStatus.innerHTML = '<span style="color: var(--danger);">❌ ' + err.message + '</span>';
   }
 });
 
-// Logout
 btnLogout.addEventListener('click', () => {
   localStorage.removeItem('jwt_token');
   window.location.reload();
 });
 
+// NOVA FUNÇÃO: Limpar Histórico
+btnClearHistory.addEventListener('click', () => {
+  if(confirm("Tem certeza que deseja apagar todo o histórico de PDFs lidos? Seus produtos manuais e cadastro continuarão salvos.")) {
+    // Limpa apenas o histórico de leituras
+    state.quotes = [];
+    state.imports = [];
+    localStorage.setItem('ms_quotes', JSON.stringify([]));
+    localStorage.setItem('ms_imports', JSON.stringify([]));
+    
+    // Atualiza a tela
+    renderHistory();
+    renderAnalysis([]);
+    document.getElementById('upload-status').innerHTML = "<p style='color: var(--warning); text-align: center;'>🗑️ Histórico limpo! Você já pode subir os PDFs novamente.</p>";
+  }
+});
 
-// ==========================================
-// LÓGICA DO MERCADOSMART (PDF E CATÁLOGO)
-// ==========================================
+
+// Lógica do MercadoSmart
 const fileInput = document.getElementById('pdf-upload');
 const quotesList = document.getElementById('quotes-list');
 const analysisList = document.getElementById('analysis-list');
@@ -153,7 +149,7 @@ fileInput.addEventListener('change', async (e) => {
 
     const jaImportado = state.imports.find(i => i.hash === hashArquivoPendente);
     if (jaImportado) {
-      uploadStatus.innerHTML = "<p style='color: var(--danger); font-weight: bold; text-align: center;'>⚠️ Este arquivo já foi importado anteriormente.</p>";
+      uploadStatus.innerHTML = "<p style='color: var(--danger); font-weight: bold; text-align: center;'>⚠️ Este arquivo já foi importado. Use o botão Limpar Histórico para subir de novo.</p>";
       return;
     }
 
@@ -181,7 +177,7 @@ btnConfirmDist.addEventListener('click', async () => {
   
   if (!dadosPdfPendentes) return;
 
-  uploadStatus.innerHTML = "<p style='color: var(--primary); text-align: center;'>⏳ Processando e vinculando dados...</p>";
+  uploadStatus.innerHTML = "<p style='color: var(--primary); text-align: center;'>⏳ Processando...</p>";
 
   try {
     const imp = registrarImportacao(nomeArquivoPendente, hashArquivoPendente);
@@ -220,7 +216,7 @@ btnConfirmDist.addEventListener('click', async () => {
 btnCancelDist.addEventListener('click', () => {
   confirmDistModal.classList.remove('show');
   dadosPdfPendentes = null;
-  uploadStatus.innerHTML = "<p style='color: var(--danger); text-align: center;'>❌ Importação cancelada pelo usuário.</p>";
+  uploadStatus.innerHTML = "<p style='color: var(--danger); text-align: center;'>❌ Importação cancelada.</p>";
   fileInput.value = ""; 
 });
 
@@ -231,7 +227,7 @@ function getImagemProduto(produtoId) {
 }
 
 function renderHistory() {
-  if (state.quotes.length === 0) return;
+  if (state.quotes.length === 0) { quotesList.innerHTML = '<p class="empty-msg">Nenhum item importado.</p>'; return; }
   quotesList.innerHTML = state.quotes.map(q => {
     const imgUrl = getImagemProduto(q.produtoInternoId);
     const imgHtml = imgUrl ? "<img src='" + imgUrl + "' class='item-img'>" : "<div class='item-img-placeholder'>📦</div>";
@@ -240,7 +236,7 @@ function renderHistory() {
 }
 
 function renderAnalysis(analisados) {
-  if (!analisados || analisados.length === 0) return;
+  if (!analisados || analisados.length === 0) { analysisList.innerHTML = '<p class="empty-msg">Aguardando importação...</p>'; return; }
   analysisList.innerHTML = analisados.map(item => {
     let cor = 'var(--text-muted)'; let sinal = '';
     if (item.classificacao === 'AUMENTOU') { cor = 'var(--danger)'; sinal = '↑'; }
@@ -254,10 +250,7 @@ function renderAnalysis(analisados) {
 }
 
 function renderCatalogManager() {
-  if (state.products.length === 0) {
-    catalogManagerList.innerHTML = '<p class="empty-msg">Nenhum produto no catálogo ainda.</p>';
-    return;
-  }
+  if (state.products.length === 0) { catalogManagerList.innerHTML = '<p class="empty-msg">Nenhum produto no catálogo.</p>'; return; }
   catalogManagerList.innerHTML = state.products.map(prod => {
     const imgHtml = prod.imageUrl ? "<img src='" + prod.imageUrl + "'>" : "<div style='font-size: 2rem; margin-bottom: 5px;'>📦</div>";
     return "<button class='product-btn' onclick=\"adicionarImagem('" + prod.id + "')\">" + imgHtml + "<span>" + prod.name + "</span><small style='color: var(--text-muted); font-weight: normal;'>Add imagem</small></button>";
