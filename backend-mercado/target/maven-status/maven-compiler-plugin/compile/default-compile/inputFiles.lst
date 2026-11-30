@@ -1,0 +1,10 @@
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/repository/ProdutoRepository.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/model/Distribuidora.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/model/Produto.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/repository/DistribuidoraRepository.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/security/JwtAuthenticationFilter.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/security/SecurityConfig.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/security/JwtService.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/BackendApplication.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/controller/AuthController.java
+/data/data/com.termux/files/home/desenvolvimento/Pdf1/backend-mercado/src/main/java/com/mercadosmart/backend/controller/ProdutoController.java

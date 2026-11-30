@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MercadoSmart - Gestão Inteligente</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div id="auth-screen" class="auth-container">
+    <div class="panel auth-panel">
+      <h1>🛒 MercadoSmart</h1>
+      <p>Acesso exclusivo para Distribuidoras</p>
+      
+      <div class="auth-tabs">
+        <button id="tab-login" class="active">Login</button>
+        <button id="tab-register">Cadastrar</button>
+      </div>
+
+      <form id="login-form" class="auth-form">
+        <input type="email" id="login-email" placeholder="E-mail corporativo" required>
+        <input type="password" id="login-senha" placeholder="Senha" required>
+        <button type="submit" class="btn-primary" style="width: 100%;">Entrar no Sistema</button>
+      </form>
+
+      <form id="register-form" class="auth-form" style="display: none;">
+        <input type="text" id="reg-nome" placeholder="Nome da Distribuidora" required>
+        <input type="email" id="reg-email" placeholder="E-mail corporativo" required>
+        <input type="password" id="reg-senha" placeholder="Crie uma Senha" required>
+        <button type="submit" class="btn-secondary" style="width: 100%; color: #000;">Cadastrar e Acessar</button>
+      </form>
+      
+      <div id="auth-status" style="margin-top: 15px; text-align: center; font-size: 0.9rem;"></div>
+    </div>
+  </div>
+
+  <!-- APLICAÇÃO PRINCIPAL (Oculta até logar) -->
+  <div id="main-app" class="app-container" style="display: none;">
+    <header>
+      <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div>
+          <h1>🛒 MercadoSmart</h1>
+          <p>Monitoramento Inteligente de Preços</p>
+        </div>
+        <button id="btn-logout" class="btn-secondary" style="background: var(--danger); color: white;">Sair</button>
+      </div>
+      <div class="header-buttons" style="margin-top: 15px;">
+        <button id="btn-abrir-catalogo" class="btn-primary">🖼️ Catálogo Interno</button>
+        <button id="btn-abrir-distribuidoras" class="btn-secondary">🏢 Produtos por Distribuidora</button>
+      </div>
+    </header>
+
+    <section class="panel register-section">
+      <h2>📦 Cadastrar Produto Manual</h2>
+      <form id="product-form" class="inline-form">
+        <input type="text" id="prod-name" placeholder="Nome do Produto" required>
+        <input type="text" id="prod-category" placeholder="Categoria" required>
+        <input type="number" id="prod-price" placeholder="Preço Venda (R$)" step="0.01" required>
+        <button type="submit" class="btn-primary">Cadastrar</button>
+      </form>
+    </section>
+
+    <main>
+      <section class="panel upload-section">
+        <h2>1. Importar PDF do Fornecedor</h2>
+        <label class="upload-box" id="drop-zone">
+          <input type="file" id="pdf-upload" accept="application/pdf" style="display: none;" />
+          <p>Arraste ou clique para selecionar o PDF</p>
+          <span class="btn-primary">📁 Procurar Arquivo</span>
+        </label>
+        <div id="upload-status"></div>
+      </section>
+
+      <section class="results-section">
+        <div class="panel">
+          <h2>2. Histórico Geral de Itens</h2>
+          <div id="quotes-list" class="list-container"><p class="empty-msg">Nenhum item.</p></div>
+        </div>
+        <div class="panel">
+          <h2>3. Análise da Última Importação</h2>
+          <div id="analysis-list" class="list-container"><p class="empty-msg">Aguardando...</p></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel catalog-manager-section">
+      <h2>🖼️ Gerenciar Imagens dos Produtos</h2>
+      <div id="catalog-manager-list" class="catalog-grid"><p class="empty-msg">Nenhum produto.</p></div>
+    </section>
+  </div>
+
+  <!-- MODAIS (Catálogo, Distribuidora, Confirmação de PDF) -->
+  <div id="catalogo-modal" class="modal">
+    <div class="modal-content panel">
+      <span class="close-modal" id="btn-fechar-catalogo">&times;</span>
+      <h2>🖼️ Catálogo Visual de Produtos</h2>
+      <div id="catalogo-list" class="consulta-grid"></div>
+    </div>
+  </div>
+
+  <div id="distribuidora-modal" class="modal">
+    <div class="modal-content panel">
+      <span class="close-modal" id="btn-fechar-distribuidora">&times;</span>
+      <h2>🏢 Produtos por Distribuidora</h2>
+      <div id="distribuidora-list" class="distribuidora-container"></div>
+    </div>
+  </div>
+
+  <div id="confirm-dist-modal" class="modal">
+    <div class="modal-content panel" style="max-width: 500px;">
+      <h2>🏢 Confirmar Distribuidora</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">O sistema detectou o seguinte nome no PDF:</p>
+      <div style="background: var(--bg-body); padding: 1rem; border-radius: 8px; border: 1px solid var(--primary); margin-bottom: 1rem; text-align: center;">
+        <h3 id="detected-name-display" style="color: var(--primary); margin: 0;">Nome</h3>
+      </div>
+      <input type="text" id="confirm-dist-input" placeholder="Nome da Distribuidora" style="width: 100%; margin-bottom: 1.5rem;">
+      <div style="display: flex; gap: 10px;">
+        <button id="btn-confirm-dist" class="btn-primary" style="flex: 1;">✅ Confirmar</button>
+        <button id="btn-cancel-dist" class="btn-secondary" style="flex: 1; background: var(--danger); color: white;">❌ Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

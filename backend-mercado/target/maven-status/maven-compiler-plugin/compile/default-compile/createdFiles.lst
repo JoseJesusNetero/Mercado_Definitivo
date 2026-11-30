@@ -1,0 +1,10 @@
+com/mercadosmart/backend/repository/ProdutoRepository.class
+com/mercadosmart/backend/security/JwtService.class
+com/mercadosmart/backend/security/JwtAuthenticationFilter.class
+com/mercadosmart/backend/controller/ProdutoController.class
+com/mercadosmart/backend/model/Distribuidora.class
+com/mercadosmart/backend/model/Produto.class
+com/mercadosmart/backend/security/SecurityConfig.class
+com/mercadosmart/backend/controller/AuthController.class
+com/mercadosmart/backend/repository/DistribuidoraRepository.class
+com/mercadosmart/backend/BackendApplication.class
